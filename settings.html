@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>WorkLogger Settings</title>
+  <link rel="stylesheet" href="settings.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="app-header">
+      <div class="brand"><img src="icons/icon48.png" alt="" /> WorkLogger Settings</div>
+    </header>
+
+    <!-- Platform presets -->
+    <section class="card">
+      <div class="card-title">Platform presets</div>
+      <p class="muted small">
+        Each preset appears in the popup's Platform dropdown and fills in employer, job title and
+        relation to major automatically. Leave a field blank to type it in the popup instead
+        (your last value is remembered).
+      </p>
+      <table class="presets">
+        <thead>
+          <tr><th>Short name</th><th>Employer</th><th>Job title</th><th>Relation to major</th><th></th></tr>
+        </thead>
+        <tbody id="presetRows"></tbody>
+      </table>
+
+      <form id="presetForm" class="preset-form" novalidate>
+        <div class="card-subtitle" id="presetFormTitle">Add preset</div>
+        <div class="grid">
+          <label class="field">
+            <span>Short name <b class="req">*</b></span>
+            <input id="pName" type="text" maxlength="30" placeholder="e.g. Outlier" />
+          </label>
+          <label class="field">
+            <span>Employer</span>
+            <input id="pEmployer" type="text" placeholder="Full legal employer name" />
+          </label>
+          <label class="field">
+            <span>Job title</span>
+            <input id="pJobTitle" type="text" placeholder="e.g. AI Training Specialist" />
+          </label>
+          <label class="field">
+            <span>Relation to major</span>
+            <input id="pRelation" type="text" />
+          </label>
+        </div>
+        <div id="presetError" class="form-error" hidden></div>
+        <div class="row justify-end">
+          <button type="button" id="presetCancel" class="btn btn-ghost" hidden>Cancel</button>
+          <button type="submit" id="presetSubmit" class="btn btn-primary">Add preset</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Backup -->
+    <section class="card">
+      <div class="card-title">Restore from JSON backup</div>
+      <p class="muted small">
+        Imports a <code>YYYY-MM-DD_backup.json</code> file made with "Export JSON backup".
+        Entries already present (same id) are skipped; presets in the file are merged in.
+      </p>
+      <input id="importFile" type="file" accept=".json,application/json" hidden />
+      <button id="importBtn" class="btn btn-ghost">Choose backup file…</button>
+      <div id="importStatus" class="small status"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script type="module" src="settings.js"></script>
+</body>
+</html>

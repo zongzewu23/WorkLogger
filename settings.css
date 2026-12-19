@@ -1,0 +1,65 @@
+@import url("popup.css");
+
+body {
+  width: auto;
+  padding: 24px 16px;
+  font-size: 14px;
+}
+
+.page { max-width: 860px; margin: 0 auto; }
+.app-header { margin-bottom: 16px; }
+.brand { font-size: 18px; }
+.brand img { width: 28px; height: 28px; }
+
+.card { padding: 16px 18px; margin-bottom: 16px; }
+.card-title { font-size: 15px; }
+.card-subtitle { font-weight: 600; margin-bottom: 8px; }
+p.muted { margin: 0 0 12px; }
+
+code {
+  background: var(--card-2);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+table.presets { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+.presets th {
+  text-align: left;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--muted);
+  font-weight: 600;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+}
+.presets td {
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  word-break: break-word;
+}
+.presets td.name { font-weight: 600; white-space: nowrap; }
+.presets td.actions { white-space: nowrap; text-align: right; }
+.presets .blank { color: var(--muted); font-style: italic; }
+.presets tr.editing td { background: rgba(99, 102, 241, 0.08); }
+
+.preset-form {
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+}
+.preset-form input { background: var(--bg); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.field + .field { margin-top: 0; }
+
+.switch-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; cursor: pointer; }
+.switch-row input { width: 16px; height: 16px; accent-color: var(--primary); }
+
+.status { margin-top: 8px; min-height: 1em; }
+.status.ok { color: var(--success); }
+.status.err { color: #fca5a5; }
+
+.toast { left: auto; right: 16px; bottom: 16px; max-width: 360px; }

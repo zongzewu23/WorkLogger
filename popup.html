@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>WorkLogger</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand"><img src="icons/icon48.png" alt="" /> WorkLogger</div>
+    <button id="openSettings" class="icon-btn" title="Settings" aria-label="Settings">⚙</button>
+  </header>
+
+  <div id="unexportedBanner" class="banner" hidden></div>
+
+  <!-- Timer -->
+  <section class="card timer-card">
+    <div id="timer" class="timer">00:00:00</div>
+    <div id="timerSub" class="muted small">Ready to start</div>
+    <button id="startStop" class="btn btn-primary btn-lg">Start</button>
+  </section>
+
+  <!-- Entry form: shown after Stop, until saved or discarded -->
+  <section id="entryCard" class="card" hidden>
+    <div class="card-title">New entry</div>
+    <div id="sessionInfo" class="session-info"></div>
+
+    <form id="entryForm" novalidate>
+      <label class="field">
+        <span>Platform / Employer <b class="req">*</b></span>
+        <select id="platform" required></select>
+      </label>
+      <div id="presetInfo" class="preset-info muted small"></div>
+
+      <label class="field" id="employerField" hidden>
+        <span>Employer <b class="req">*</b></span>
+        <input id="employer" type="text" placeholder="Organization name" />
+      </label>
+      <label class="field" id="jobTitleField" hidden>
+        <span>Job title <b class="req">*</b></span>
+        <input id="jobTitle" type="text" placeholder="e.g. Software Developer" />
+      </label>
+      <label class="field" id="relationField" hidden>
+        <span>Relation to major <b class="req">*</b></span>
+        <input id="relationToMajor" type="text" />
+      </label>
+
+      <div class="row">
+        <label class="field grow">
+          <span>Task / Project ID <b class="req">*</b></span>
+          <input id="taskId" type="text" required autocomplete="off" />
+        </label>
+        <label class="field">
+          <span>Task type <b class="req">*</b></span>
+          <select id="taskType" required></select>
+        </label>
+      </div>
+
+      <div class="row align-end">
+        <div class="field">
+          <span>Pay type <b class="req">*</b></span>
+          <div class="segmented" role="radiogroup">
+            <label><input type="radio" name="payType" value="hourly" checked /><span>Hourly</span></label>
+            <label><input type="radio" name="payType" value="perTask" /><span>Per Task</span></label>
+          </div>
+        </div>
+        <label class="field grow">
+          <span id="payRateLabel">Hourly rate (USD)</span>
+          <input id="payRate" type="number" min="0" step="0.01" placeholder="0.00" />
+        </label>
+      </div>
+      <div id="earningsPreview" class="muted small">Earnings: $0.00</div>
+
+      <label class="field">
+        <span>Work summary <b class="req">*</b></span>
+        <textarea id="workSummary" rows="2" required
+          placeholder="Reviewed Python code for correctness, edge cases, and code style"></textarea>
+      </label>
+
+      <div id="formError" class="form-error" hidden></div>
+
+      <div class="row form-actions">
+        <button type="button" id="discard" class="btn btn-ghost">Discard</button>
+        <button type="submit" id="save" class="btn btn-primary grow">Save Entry</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Export -->
+  <section class="card">
+    <div class="row align-center">
+      <select id="exportPlatform" class="grow" title="Which platform's entries to export"></select>
+      <button id="exportXlsx" class="btn btn-primary">Export to Excel</button>
+    </div>
+    <div class="export-secondary">
+      <a href="#" id="exportJson" class="link small">Export JSON backup</a>
+    </div>
+  </section>
+
+  <!-- History -->
+  <section class="card">
+    <div class="row align-center space-between">
+      <div class="card-title">History <span id="historyCount" class="muted"></span></div>
+      <button id="clearAll" class="btn btn-danger-ghost btn-sm">Clear All</button>
+    </div>
+    <ul id="historyList" class="history"></ul>
+    <div id="historyEmpty" class="muted small empty">No entries yet.</div>
+  </section>
+
+  <!-- Confirm dialog -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <p id="modalText"></p>
+      <div class="row justify-end">
+        <button id="modalCancel" class="btn btn-ghost">Cancel</button>
+        <button id="modalConfirm" class="btn btn-danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="libs/xlsx.full.min.js"></script>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
